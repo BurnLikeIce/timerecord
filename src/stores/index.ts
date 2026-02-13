@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import type { TimeRecord, Todo, Plan, Reflection, CategoryType } from '@/types'
-import { recordsDB, todosDB, plansDB, reflectionsDB, generateId, initDB } from '@/db'
+import { recordsDB, todosDB, plansDB, reflectionsDB, generateId } from '@/db/supabase'
 import { format } from 'date-fns'
 
 export const useStore = defineStore('main', () => {
@@ -44,7 +44,6 @@ export const useStore = defineStore('main', () => {
   async function initialize() {
     if (isInitialized.value) return
     
-    await initDB()
     await loadTodayData()
     isInitialized.value = true
   }
